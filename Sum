@@ -1,0 +1,35 @@
+// function  -> 2 numbers sum
+
+function sum(x, y) {
+    // local variable  -> source
+    s = x + y;
+
+    console.log(x);
+    return s;
+    // console.log("After return")
+}
+let val = sum(3, 4);
+console.log(val);
+
+
+// Arrow function
+
+/* const Sum = (a + b) => {
+    console.log(a + b);
+}; */
+
+/*function countVowels(str) {
+    let count = 0;
+    for (const char of str) { 
+        if (char == "a" ||
+            char == "e" ||
+            char == "i" ||
+            char == "i" ||
+            char == "o") {
+            count++;
+
+        }
+
+    }
+    console.log(count);
+}*/
