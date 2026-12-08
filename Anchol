@@ -1,0 +1,69 @@
+<!_______________________
+<!_________html anchor taf
+<!_____*___________________  ____
+<_____? the <>tag difine a hyperlink,which is used to link from one page to another.
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html anchor tag</title>
+</head>
+
+<body>
+    <h1> the best html course</h1>
+    <p> Ram kumar is an amazing facebook page for learning web development. their Ram kumar are easy to follow and enjoyable. by watching their video,
+    </p>
+    <br>
+    <a href="https://www.facebook.com/profile.php?id=100090603499092" target="__blank" title="click now to subscrice" id="1" class="12th">
+     subscrib my facebook page
+    </a>
+    <hr/>
+    <our id="our services"> our services </h1>
+        <p>
+            Ram kumar is an amazing facebook page for learning web development. their Ram kumar are easy to follow and enjoyable. by watching their video,
+        </p>
+</body>
+
+</html>
+
+<!___________*________________________
+<!___________ HTML ANCHOR TAG - ATTRIBUTES
+<!___________*_______________-
+
+href:specifies the URL or destination the link points to.
+
+target: specifies where the linked content will displayed (e.g.,__blank for a new window/tab).
+
+downlode:
+
+title:
+
+id:
+
+class:
+
+style:
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>html anchor tag</title>
+    <style>
+        html {
+            scroll-behavior: smoth;
+        }
+    </style>
+</head>
+
+<body>
+
+</body>
+
+</html>
