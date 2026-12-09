@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mini Amazon Clone — HTML & CSS</title>
+    <style>
+        /* ====== RESET & BASE ====== */
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            height: 100%
+        }
+        
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            margin: 0;
+            background: #f3f4f6;
+            color: #111
+        }
+        
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+        /* ====== LAYOUT ====== */
+        
+        .site-header {
+            background: #131921;
+            color: #fff;
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+        
+        .brand {
+            font-weight: 800;
+            font-size: 20px;
+            letter-spacing: 0.4px
+        }
+        
+        .search {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+        
+        .search input {
+            flex: 1;
+            padding: 10px 12px;
+            border-radius: 4px;
+            border: 0;
+            outline: none
+        }
+        
+        .search button {
+            background: #febd69;
+            border: 0;
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer
+        }
+        
+        .nav-actions {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+        
+        .small {
+            font-size: 12px;
+            opacity: .9
+        }
+        
+        .cart {
+            background: #febd69;
+            color: #111;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-weight: 700
+        }
+        /* ====== HERO ====== */
+        
+        .hero {
+            background: linear-gradient(90deg, #374151 0%, #111827 100%);
+            color: #fff;
+            padding: 28px 20px;
+            border-bottom: 8px solid #e5e7eb
+        }
+        
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px
+        }
+        
+        .hero h1 {
+            margin: 0;
+            font-size: 28px
+        }
+        
+        .hero p {
+            margin: 6px 0 0;
+            color: #d1d5db
+        }
+        /* ====== MAIN CONTENT ====== */
+        
+        .container {
+            max-width: 1200px;
+            margin: 26px auto;
+            padding: 0 20px
+        }
+        
+        .filters {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 18px
+        }
+        
+        .category {
+            background: #fff;
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid #e5e7eb;
+            font-size: 14px
+        }
+        /* ====== PRODUCTS GRID ====== */
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px
+        }
+        
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #e6e6e6;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            transition: transform .18s ease, box-shadow .18s ease
+        }
+        
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 30px rgba(16, 24, 40, .08)
+        }
+        
+        .thumb {
+            height: 200px;
+            background: linear-gradient(180deg, #f8fafc, #eef2ff);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+        
+        .thumb img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain
+        }
+        
+        .title {
+            font-weight: 700;
+            font-size: 15px;
+            line-height: 1.2
+        }
+        
+        .desc {
+            font-size: 13px;
+            color: #6b7280
+        }
+        
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto
+        }
+        
+        .price {
+            font-size: 18px;
+            font-weight: 800
+        }
+        
+        .buy {
+            background: #ffd814;
+            border: 0;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer
+        }
+        /* ====== BADGE & RATING ====== */
+        
+        .badge {
+            background: #ff9900;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700
+        }
+        
+        .rating {
+            display: inline-block;
+            font-size: 13px;
+            color: #f59e0b
+        }
+        /* ====== FOOTER ====== */
+        
+        .site-footer {
+            background: #111827;
+            color: #9ca3af;
+            padding: 24px 20px;
+            margin-top: 30px
+        }
+        
+        .footer-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            gap: 20px
+        }
+        /* ====== RESPONSIVE ====== */
+        
+        @media (max-width:1000px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+            .hero-inner {
+                flex-direction: column;
+                align-items: flex-start
+            }
+        }
+        
+        @media (max-width:640px) {
+            .grid {
+                grid-template-columns: 1fr
+            }
+            .search {
+                display: none
+            }
+            .hero {
+                padding: 18px
+            }
+            .hero h1 {
+                font-size: 20px
+            }
+        }
+        /* ====== UTILITIES ====== */
+        
+        .muted {
+            color: #6b7280
+        }
+        
+        .center {
+            text-align: center
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="brand">ShopMock</div>
+        <div class="search" role="search">
+            <input aria-label="Search" placeholder="Search for products, brands and more" />
+            <button aria-label="Search button">Search</button>
+        </div>
+        <div class="nav-actions">
+            <div class="small">
+                Hello, <strong>Guest</strong>
+                <div class="muted">Account & Lists</div>
+            </div>
+            <div class="small">
+                <div class="muted">Returns</div>
+                <div><strong>Orders</strong></div>
+            </div>
+            <div class="cart">Cart • 0</div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div>
+                <h1>Great deals on top categories</h1>
+                <p>Electronics, Books, Fashion & more — a simple frontend clone using only HTML & CSS.</p>
+            </div>
+            <div class="center">
+                <div class="badge">FREE DELIVERY</div>
+                <div class="muted" style="margin-top:8px">Up to 2 days delivery</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN -->
+    <main class="container">
+        <div class="filters">
+            <div class="category">All</div>
+            <div class="category">Electronics</div>
+            <div class="category">Books</div>
+            <div class="category">Fashion</div>
+            <div style="flex:1"></div>
+            <div class="muted">Showing 1–6 of 6 results</div>
+        </div>
+
+        <section class="grid" aria-label="Products">
+            <!-- Product 1 -->
+            <article class="card">
+                <div class="thumb"><img src="https://via.placeholder.com/260x180?text=Headphones" alt="Headphones" /></div>
+                <div class="title">Wireless Noise-Cancelling Headphones</div>
+                <div class="desc">Up to 30 hours battery life • Bluetooth 5.2</div>
+                <div class="price-row">
+                    <div>
+                        <div class="price">₹4,999</div>
+                        <div class="muted">Deal of the day</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="rating">★★★★★ <span class="muted">(1.2k)</span></div>
+                        <button class="buy">Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 2 -->
+            <article class="card">
+                <div class="thumb"><img src="https://via.placeholder.com/260x180?text=Laptop" alt="Laptop" /></div>
+                <div class="title">Slim Laptop — 8GB RAM, 256GB SSD</div>
+                <div class="desc">Lightweight for travel and work</div>
+                <div class="price-row">
+                    <div>
+                        <div class="price">₹39,990</div>
+                        <div class="muted">Limited time offer</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="rating">★★★★☆ <span class="muted">(3.4k)</span></div>
+                        <button class="buy">Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 3 -->
+            <article class="card">
+                <div class="thumb"><img src="https://via.placeholder.com/260x180?text=Watch" alt="Smart Watch" /></div>
+                <div class="title">Smartwatch with Health Tracking</div>
+                <div class="desc">Heart rate, SpO₂, sleep & activity tracking</div>
+                <div class="price-row">
+                    <div>
+                        <div class="price">₹6,299</div>
+                        <div class="muted">Best seller</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="rating">★★★★★ <span class="muted">(9.1k)</span></div>
+                        <button class="buy">Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 4 -->
+            <article class="card">
+                <div class="thumb"><img src="https://via.placeholder.com/260x180?text=Book" alt="Book" /></div>
+                <div class="title">Modern JavaScript — A Practical Guide</div>
+                <div class="desc">Learn JS with projects and exercises</div>
+                <div class="price-row">
+                    <div>
+                        <div class="price">₹599</div>
+                        <div class="muted">Paperback</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="rating">★★★★☆ <span class="muted">(420)</span></div>
+                        <button class="buy">Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 5 -->
+            <article class="card">
+                <div class="thumb"><img src="https://via.placeholder.com/260x180?text=Shoes" alt="Shoes" /></div>
+                <div class="title">Running Shoes — Lightweight</div>
+                <div class="desc">Breathable knit upper • Cushioned sole</div>
+                <div class="price-row">
+                    <div>
+                        <div class="price">₹2,199</div>
+                        <div class="muted">Top rated</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="rating">★★★★☆ <span class="muted">(2.2k)</span></div>
+                        <button class="buy">Add</button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Product 6 -->
+            <article class="card">
+                <div class="thumb"><img src="https://via.placeholder.com/260x180?text=Camera" alt="Camera" /></div>
+                <div class="title">Compact Digital Camera — 20MP</div>
+                <div class="desc">Perfect for travel and vlogging</div>
+                <div class="price-row">
+                    <div>
+                        <div class="price">₹12,499</div>
+                        <div class="muted">Camera deals</div>
+                    </div>
+                    <div style="text-align:right">
+                        <div class="rating">★★★★☆ <span class="muted">(860)</span></div>
+                        <button class="buy">Add</button>
+                    </div>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong style="color:#fff">ShopMock</strong>
+                <div class="muted">Small demo clone built with HTML & CSS</div>
+            </div>
+            <div class="muted">© 2025 ShopMock — For learning purposes only</div>
+        </div>
+    </footer>
+</body>
+
+</html>
