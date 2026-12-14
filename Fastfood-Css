@@ -1,0 +1,91 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: white;
+    text-align: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: black;
+}
+
+header h1 {
+    color: orange;
+}
+
+nav a {
+    color: white;
+    margin-left: 15px;
+    text-decoration: none;
+}
+
+nav a:hover {
+    color: orange;
+}
+
+.hero {
+    padding: 60px 20px;
+    background: linear-gradient(45deg, orange, red);
+    color: black;
+}
+
+.hero button {
+    padding: 10px 20px;
+    border: none;
+    background: black;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+.menu {
+    padding: 40px 20px;
+}
+
+.items {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.card {
+    background: #222;
+    padding: 15px;
+    border-radius: 15px;
+    width: 160px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.card button {
+    padding: 6px 12px;
+    border: none;
+    background: orange;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.contact {
+    padding: 30px;
+    background: black;
+}
+
+footer {
+    padding: 10px;
+    background: #000;
+    font-size: 14px;
+}
